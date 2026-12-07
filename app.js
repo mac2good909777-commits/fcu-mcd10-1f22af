@@ -1435,7 +1435,7 @@ function render_calendar(){
   /* 下次沒課是什麼時候 —— 在職專班最常被問的就是這個。
      ⛔ 不要寫成「下一個不上課的日子」：那是把欄位名直接搬到畫面上，
         讀起來像系統訊息。同學實際會問的是「下次沒課是哪天」。 */
-  const nextOff = sched.rows.filter(r => !r.teach)
+  const nextOff = sched.rows.filter(r => r.teach === false)
     .map(r => ({ ...r, d: r.dates.find(d => d >= today) || r.dates[r.dates.length - 1] }))
     .filter(r => r.d >= today)[0];
   const nextAdmin = ACADEMIC_CALENDAR.find(e => e.date >= today);
@@ -1576,7 +1576,8 @@ function classScheduleHTML(today){
             ${offItemsHTML(r)}
           </div>
           <span class="pill solid" style="align-self:flex-start;background:${
-            r.teach ? "var(--ok)" : "var(--c-red)"}">${r.teach ? "上課" : "沒課"}</span>
+            r.teach === null ? "var(--c-orange)" : r.teach ? "var(--ok)" : "var(--c-red)"}">${
+            r.teach === null ? "活動" : r.teach ? "上課" : "沒課"}</span>
         </div>`;
       }).join("")}
     </article>
