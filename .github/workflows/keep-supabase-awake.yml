@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────
+# 讓 Supabase 免費專案保持啟用
+#
+# 免費方案的專案大約 7 天沒有任何請求就會被自動暫停（Project paused），
+# 暫停時看板會出現「有些資料沒讀到」、名冊顯示 0 位。
+# 2026-12-07 就發生過一次，當時在 Supabase dashboard 按 Resume 才救回來。
+#
+# 這支每週一次用公開金鑰（anon / publishable，本來就寫在 config.js）
+# 讀一筆公開公告，算作一次活動，專案就不會被判定閒置。
+# ⛔ 只讀不寫，也不需要任何 secret。
+# 想手動測：GitHub → Actions → Keep Supabase awake → Run workflow。
+# ─────────────────────────────────────────────────────────────────
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 2 * * 1"   # 每週一台灣時間 10:17（班代 2026-12-07 指定一週一次）
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row from posts
+        run: |
+          code=$(curl -sS -o body.txt -w "%{http_code}" \
+            "https://tjmfhypsigobhgjpkxpp.supabase.co/rest/v1/posts?select=id&limit=1" \
+            -H "apikey: sb_publishable_oS5qe_Nie6Ry7QAyqB7jhQ_I4hiMRtN")
+          echo "HTTP $code"; cat body.txt; echo
+          # 非 2xx 就讓這次執行失敗，GitHub 會寄信通知 —— 那通常代表專案已經被暫停了
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
