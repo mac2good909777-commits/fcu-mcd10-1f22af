@@ -52,17 +52,22 @@ const ACADEMIC_CALENDAR = [
   { term:"115-1", date:"2027-01-05", kind:"exam",    text:"教師送交學期成績截止日" },
   { term:"115-1", date:"2027-01-22", kind:"thesis",  text:"系所送交第 1 學期碩、博士學位考試成績截止日" },
   { term:"115-1", date:"2027-01-25", kind:"exam",    text:"任課教師更改第 1 學期成績申請截止日" },
+  { term:"115-1", date:"2026-12-12", kind:"event",   text:"謝政穎主任慶生宴 18:30（萊特薇庭）" },
+  { term:"115-1", date:"2026-12-13", kind:"event",   text:"系友午宴 12:00（台中福華飯店）" },
 
   { term:"115-2", date:"2027-02-01", kind:"enroll",  text:"第 2 學期註冊開始" },
   { term:"115-2", date:"2027-02-19", kind:"enroll",  text:"選課日",
     detail:"碩士在職專班 18:30–20:30" },
+  { term:"115-2", date:"2027-02-15", kind:"event",   text:"系友會新春團拜（2 月，日期待公布）" },
   { term:"115-2", date:"2027-02-28", kind:"holiday", text:"和平紀念日（放假一天）" },
+  { term:"115-2", date:"2027-03-15", kind:"event",   text:"系友會企業參訪：天眼衛星科技暨 GIS 研究中心（3 月中，日期待公布）" },
   { term:"115-2", date:"2027-03-02", kind:"enroll",  text:"加退選申請（3/2–3）" },
   { term:"115-2", date:"2027-04-04", kind:"holiday", text:"兒童節（放假一天）" },
   { term:"115-2", date:"2027-04-05", kind:"holiday", text:"民族掃墓節（放假一天）" },
   { term:"115-2", date:"2027-05-01", kind:"holiday", text:"勞動節（放假一天）" },
   { term:"115-2", date:"2027-05-03", kind:"holiday", text:"調整放假一天（運動會補假）" },
   { term:"115-2", date:"2027-05-04", kind:"enroll",  text:"退選截止日", big:true },
+  { term:"115-2", date:"2027-06-01", kind:"event",   text:"送舊併系友會（6 月，日期待公布）" },
   { term:"115-2", date:"2027-06-05", kind:"class",   text:"畢業典禮", big:true,
     detail:"學校照常上班，但沒有課" },
   { term:"115-2", date:"2027-06-09", kind:"holiday", text:"端午節（放假一天）" },
@@ -72,6 +77,9 @@ const ACADEMIC_CALENDAR = [
   { term:"115-2", date:"2027-07-12", kind:"exam",    text:"任課教師更改第 2 學期成績申請截止日" },
   { term:"115-2", date:"2027-07-23", kind:"thesis",  text:"系所送交第 2 學期碩、博士學位考試成績截止日" }
 ];
+// ⚠️ 照日期排好 —— 畫面照陣列順序列，「下一個行政日程」也是取第一個沒過的。
+//    後來補的活動（kind:"event"）不用自己找位置插，寫在哪都行。
+ACADEMIC_CALENDAR.sort((a, b) => a.date.localeCompare(b.date));
 
 /* ── 學程公告：115-1 休假及重要活動日期（上課／不上課）──────────
    來源：學程說明會簡報 p.23「115-1 學期休假及重要活動日期」
@@ -115,6 +123,10 @@ const CLASS_SCHEDULE = {
              "12/4（五）KELO"] },
     { dates:["2026-11-28"], week:"第 12 週", teach:false,
       items:["11/28（六）地方公職人員選舉投票日"] },
+    /* teach:null ＝ 課外活動（不影響上不上課），畫面上標「活動」。 */
+    { dates:["2026-12-12","2026-12-13"], week:"第 14 週", teach:null,
+      items:["12/12（六）18:30 謝政穎主任慶生宴（第九屆碩二主辦，萊特薇庭，自費自由參加）",
+             "12/13（日）12:00 系友午宴（台中福華飯店 16 樓海華廳）"] },
     { dates:["2026-12-20"], week:"第 15 週", teach:true,
       items:["12/20（日）09:00–12:00 不動產稅制分析專論補課（張梅英老師）：上課＋分組討論，教室另行公告"] },
     { dates:["2026-12-25"], week:"第 16 週", teach:false,
@@ -137,7 +149,8 @@ const CAL_KIND = {
   exam:   { label:"成績",   color:"var(--c-purple)" },
   thesis: { label:"學位",   color:"var(--c-green)" },
   holiday:{ label:"放假",   color:"var(--muted)" },
-  break:  { label:"寒暑假", color:"var(--muted)" }
+  break:  { label:"寒暑假", color:"var(--muted)" },
+  event:  { label:"活動",   color:"var(--c-orange)" }
 };
 
 const TERMS = {
