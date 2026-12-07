@@ -5,7 +5,7 @@
 # 暫停時看板會出現「有些資料沒讀到」、名冊顯示 0 位。
 # 2026-12-07 就發生過一次，當時在 Supabase dashboard 按 Resume 才救回來。
 #
-# 這支每 3 天用公開金鑰（anon / publishable，本來就寫在 config.js）
+# 這支每週一次用公開金鑰（anon / publishable，本來就寫在 config.js）
 # 讀一筆公開公告，算作一次活動，專案就不會被判定閒置。
 # ⛔ 只讀不寫，也不需要任何 secret。
 # 想手動測：GitHub → Actions → Keep Supabase awake → Run workflow。
@@ -14,7 +14,7 @@ name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: "17 2 */3 * *"   # 每 3 天，台灣時間 10:17
+    - cron: "17 2 * * 1"   # 每週一台灣時間 10:17（班代 2026-12-07 指定一週一次）
   workflow_dispatch:
 
 jobs:
